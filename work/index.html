@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Selected Work | Tharun Yatarla</title>
+<meta name="description" content="Generalized case studies of Tharun Yatarla's professional work in workflow automation, data quality, business intelligence and cloud data pipelines.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <a href="../#top" class="logo-mark" aria-label="Tharun Yatarla — home">
+    <svg viewBox="0 0 100 100" class="logo-svg" aria-hidden="true">
+      <text x="50" y="46" class="logo-letter logo-t">T</text>
+      <text x="50" y="68" class="logo-letter logo-ry">RY</text>
+    </svg>
+  </a>
+
+  <nav class="site-nav" aria-label="Case studies">
+    <a href="#approval-automation">Automation</a>
+    <a href="#data-audit">Data quality</a>
+    <a href="#business-intelligence">Analytics</a>
+    <a href="#cloud-pipelines">Cloud data</a>
+    <a href="../#experience">Back to experience</a>
+  </nav>
+
+  <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch to light mode" aria-pressed="false">
+    <span class="switch-track">
+      <span class="switch-label switch-label--dark">Dark</span>
+      <span class="switch-label switch-label--light">Light</span>
+    </span>
+  </button>
+
+  <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<section id="top" class="hero cs-hero">
+  <div class="hero-inner">
+    <a href="../#experience" class="back-link">← Back to experience</a>
+    <p class="hero-name">Selected work</p>
+    <h1 class="hero-title">How I approach <span class="accent-text">automation and data</span>.</h1>
+    <p class="hero-sub">
+      Six case studies drawn from my professional work in workflow automation, data quality,
+      business intelligence, and cloud data. They are written as general patterns: organization
+      names, internal rules, real data, and screenshots are left out to respect confidentiality.
+    </p>
+  </div>
+</section>
+
+<!-- ============ 1. APPROVAL AUTOMATION ============ -->
+<section id="approval-automation" class="section case">
+  <p class="case-kicker">Workflow automation · Research Assistant role</p>
+  <div class="section-head"><h2>Enterprise approval workflow automation</h2></div>
+  <p class="lead-in">A workflow that collects structured submissions, validates them, coordinates reviewers,
+    and communicates decisions, combining digital forms, workflow orchestration, centralized records,
+    and automated notifications.</p>
+
+  <div class="case-grid">
+    <div class="case-block">
+      <h3>Problem</h3>
+      <p>Manual approval processes often depend on email chains and spreadsheets, which makes it hard to
+        track request status, spot missing information, coordinate several reviewers, and keep
+        communication consistent.</p>
+    </div>
+    <div class="case-block">
+      <h3>Outcome</h3>
+      <p>The approach centralizes request information, standardizes notifications, and improves
+        visibility across the approval lifecycle.</p>
+    </div>
+  </div>
+
+  <h3 class="case-sub">How it works</h3>
+  <ol class="flow">
+    <li>A user submits a structured digital form.</li>
+    <li>An automation trigger starts the workflow.</li>
+    <li>The workflow retrieves the submitted values and validates required fields.</li>
+    <li>A centralized record is created or updated.</li>
+    <li>Business rules decide which reviewers receive approval requests.</li>
+    <li>Independent reviews run in parallel when the process allows it.</li>
+    <li>Responses are evaluated and the next step is selected.</li>
+    <li>Notifications go out and the record status is updated.</li>
+  </ol>
+
+  <div class="case-grid">
+    <div class="case-block">
+      <h3>Technical implementation</h3>
+      <ul>
+        <li>Form-triggered cloud flow with dynamic field mapping</li>
+        <li>Required-field and conditional validation</li>
+        <li>Conditional branches, parallel actions, and reviewer routing</li>
+        <li>Approval response handling and exception paths for blank optional fields</li>
+        <li>Dynamically generated email notifications and central status tracking</li>
+      </ul>
+    </div>
+    <div class="case-block">
+      <h3>What it demonstrates</h3>
+      <p>Workflow orchestration, low-code development, systems integration, business-rule
+        implementation, data validation, and process automation.</p>
+      <p class="case-stack">Power Automate · Microsoft Forms · SharePoint · Outlook · Microsoft 365</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. DOCUMENT APPROVAL ============ -->
+<section id="document-approval" class="section case">
+  <p class="case-kicker">Workflow automation · Research Assistant role</p>
+  <div class="section-head"><h2>Document submission and multi-level approval</h2></div>
+  <p class="lead-in">A document-centric workflow that receives requests and supporting files, stores
+    submission data, routes reviews, and records final decisions.</p>
+
+  <div class="case-grid">
+    <div class="case-block">
+      <h3>Problem</h3>
+      <p>When files arrive by email and approvals are tracked by hand, processes with several reviewers
+        become fragmented and hard to follow.</p>
+    </div>
+    <div class="case-block">
+      <h3>What it demonstrates</h3>
+      <p>Document management integration, approval workflow design, low-code automation, structured
+        data handling, and exception management.</p>
+      <p class="case-stack">Microsoft Forms · Power Automate · SharePoint lists and libraries · Outlook</p>
+    </div>
+  </div>
+
+  <h3 class="case-sub">How it works</h3>
+  <ol class="flow">
+    <li>A user completes a digital form and attaches supporting documents.</li>
+    <li>The automation receives the submission.</li>
+    <li>The uploaded file is stored in a document library.</li>
+    <li>Submission metadata is saved in a structured list.</li>
+    <li>Routing rules identify the right review path.</li>
+    <li>Reviewers receive approval requests in the required sequence.</li>
+    <li>Approval advances the request; rejection records comments and sends the matching notification.</li>
+    <li>The final status is written back to the central record.</li>
+  </ol>
+
+  <div class="case-block">
+    <h3>Technical considerations</h3>
+    <ul class="two-col">
+      <li>File upload handling and document storage</li>
+      <li>Metadata mapping between forms and list columns</li>
+      <li>Category-based routing and sequential approval stages</li>
+      <li>Dynamic approver assignment</li>
+      <li>Rejection comments and outcome-specific notifications</li>
+      <li>SharePoint Choice field handling, error handling, and status consistency</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3. DATA AUDIT ============ -->
+<section id="data-audit" class="section case">
+  <p class="case-kicker">Data quality · Research Assistant role</p>
+  <div class="section-head"><h2>Data auditing and reconciliation</h2></div>
+  <p class="lead-in">A structured way to review records, find missing or inconsistent information,
+    reconcile values, and track audit progress across business datasets.</p>
+
+  <div class="case-grid">
+    <div class="case-block">
+      <h3>Problem</h3>
+      <p>Data kept across spreadsheets and list-based systems can hold missing values, inconsistent
+        entries, outdated fields, or incomplete records, and manual reviews are hard to repeat and track.</p>
+    </div>
+    <div class="case-block">
+      <h3>What it demonstrates</h3>
+      <p>Data quality management, reconciliation, operational reporting, structured record maintenance,
+        and process improvement.</p>
+      <p class="case-stack">SharePoint · Microsoft Excel · Power Automate · Data validation</p>
+    </div>
+  </div>
+
+  <h3 class="case-sub">Approach</h3>
+  <ol class="flow">
+    <li>Retrieve records from the approved data source.</li>
+    <li>Define required fields and validation rules.</li>
+    <li>Check records for missing or inconsistent values.</li>
+    <li>Categorize findings by type of issue.</li>
+    <li>Update records only when an authoritative source supports the correction.</li>
+    <li>Track review status and outstanding items.</li>
+    <li>Summarize findings for follow-up.</li>
+  </ol>
+</section>
+
+<!-- ============ 4. CONTENT QUALITY ============ -->
+<section id="content-quality" class="section case">
+  <p class="case-kicker">Web operations · Research Assistant role</p>
+  <div class="section-head"><h2>Website content management and quality assurance</h2></div>
+  <p class="lead-in">A maintenance and quality-assurance process that keeps website content accurate,
+    accessible, consistent, and current.</p>
+
+  <div class="case-grid">
+    <div class="case-block">
+      <h3>Activities</h3>
+      <ul>
+        <li>Review pages for outdated or inconsistent information</li>
+        <li>Update content through a content management system</li>
+        <li>Maintain structured HTML content and hyperlinks</li>
+        <li>Find broken links and redirect issues</li>
+        <li>Verify published content after each update</li>
+        <li>Keep related pages and resources consistent</li>
+      </ul>
+    </div>
+    <div class="case-block">
+      <h3>What it demonstrates</h3>
+      <p>Web content operations, attention to detail, quality assurance, information architecture
+        awareness, and digital communication support.</p>
+      <p class="case-stack">CMS administration · HTML · Link validation · Excel audit tracking</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. BUSINESS INTELLIGENCE ============ -->
+<section id="business-intelligence" class="section case">
+  <p class="case-kicker">Analytics · Data Analyst role</p>
+  <div class="section-head"><h2>Business intelligence and analytics</h2></div>
+  <p class="lead-in">An analytics workflow that turns structured data into reports and interactive
+    dashboards for monitoring and decision-making.</p>
+
+  <h3 class="case-sub">Typical workflow</h3>
+  <ol class="flow">
+    <li>Identify the business question and the measures it needs.</li>
+    <li>Retrieve data with SQL or approved source connectors.</li>
+    <li>Clean and transform the data with SQL, Python, or spreadsheet tools.</li>
+    <li>Validate the data and investigate inconsistencies.</li>
+    <li>Define metrics and reporting dimensions.</li>
+    <li>Build dashboards and visualizations.</li>
+    <li>Communicate findings through clear reporting.</li>
+  </ol>
+
+  <div class="case-block">
+    <h3>What it demonstrates</h3>
+    <p>Data extraction, transformation, analysis, visualization, KPI reporting, and communicating insights.</p>
+    <p class="case-stack">SQL · MySQL · Python · Pandas · NumPy · Power BI · Tableau · Excel</p>
+  </div>
+</section>
+
+<!-- ============ 6. CLOUD PIPELINES ============ -->
+<section id="cloud-pipelines" class="section case section--contact">
+  <p class="case-kicker">Data engineering · Data Analyst role</p>
+  <div class="section-head"><h2>Cloud data integration and processing</h2></div>
+  <p class="lead-in">A cloud data workflow using managed analytics and pipeline services for data
+    ingestion, transformation, and downstream reporting.</p>
+
+  <h3 class="case-sub">Typical architecture</h3>
+  <ol class="flow">
+    <li>Data is collected from approved sources.</li>
+    <li>Pipeline orchestration manages execution.</li>
+    <li>Data is ingested into a cloud analytics environment.</li>
+    <li>Transformation logic prepares it for analysis.</li>
+    <li>Validation checks catch incomplete or malformed data.</li>
+    <li>Processed data is made available for reporting and further analysis.</li>
+  </ol>
+
+  <div class="case-block">
+    <h3>What it demonstrates</h3>
+    <p>Cloud data workflows, pipeline orchestration, data transformation, and analytics integration.</p>
+    <p class="case-stack">Azure Synapse Analytics · Azure Pipelines · SQL · Python</p>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <span>&copy; 2026 Tharun Yatarla</span>
+  <a href="../#experience" class="footer-mark">← Back to experience</a>
+</footer>
+
+<script src="../script.js"></script>
+</body>
+</html>
