@@ -269,6 +269,21 @@
     </article>
 
     <article class="project-card">
+      <div class="project-tag">NLP · DEEP LEARNING · TEAM PROJECT</div>
+      <h3>Part-of-Speech Tagging with Recurrent Neural Networks</h3>
+      <p>A controlled comparison of RNN, LSTM and BiLSTM taggers on the Universal Dependencies
+        English Web Treebank (17 tags), with identical settings, frozen fastText vectors and three
+        seeds per model. I owned the LSTM and built the team's fastText embedding table; my extension,
+        a character-level CNN, raised the LSTM's test macro-F1 from 86.2 to 88.1. Reading in both
+        directions mattered more than gating (BiLSTM 89.4 vs RNN 85.6), and the best model, a BiLSTM
+        with a character CNN and a CRF layer, reached 91.9. Every gap was checked with a paired
+        bootstrap test.</p>
+      <ul class="project-stack">
+        <li>Python</li><li>PyTorch</li><li>LSTM / BiLSTM</li><li>fastText</li><li>CRF</li>
+      </ul>
+    </article>
+
+    <article class="project-card">
       <div class="project-tag">NLP · TRANSFORMERS</div>
       <h3>Transformer-Based Named Entity Recognition</h3>
       <p>Fine-tuned a DistilBERT token-classification model to find and label names, organizations,
