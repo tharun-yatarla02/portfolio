@@ -698,3 +698,8 @@ html[data-theme="light"] .switch-label--light{
   .cost-row .gauge{ grid-column: 1 / -1; grid-row: 2; }
   .slide-nav{ width: 34px; height: 34px; }
 }
+
+/* six skill groups: 3 x 2 on desktop */
+.skills-grid--6{ grid-template-columns: repeat(3, 1fr); row-gap: 40px; }
+@media (max-width: 980px){ .skills-grid--6{ grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px){ .skills-grid--6{ grid-template-columns: 1fr; } }
