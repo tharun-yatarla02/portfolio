@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mahokshahvata: Case Study | Tharun</title>
+<title>Mahokshahvata: Case Study | Tharun Yatarla</title>
 <meta name="description" content="How I built Mahokshahvata, an AI-assisted paper-trading website on Google Cloud: Kubernetes, Cloud SQL, Secret Manager, CI/CD with automatic rollback, monitoring and cost.">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Mahokshahvata: AI-assisted paper trading on Google Cloud">
@@ -12,6 +12,7 @@
 <meta property="og:url" content="https://tharun-yatarla02.github.io/portfolio/projects/mahokshahvata/">
 <meta name="twitter:card" content="summary_large_image">
 
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -19,30 +20,25 @@
 </head>
 <body>
 
-<div class="grid-backdrop" aria-hidden="true"></div>
-
 <!-- ============ HEADER ============ -->
 <header class="site-header">
-  <a href="../../#top" class="logo-mark" aria-label="TRY — home">
+  <a href="../../#top" class="logo-mark" aria-label="Tharun Yatarla — home">
     <svg viewBox="0 0 100 100" class="logo-svg" aria-hidden="true">
-      <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" class="logo-plate"/>
-      <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" class="logo-plate-inner"/>
       <text x="50" y="46" class="logo-letter logo-t">T</text>
       <text x="50" y="68" class="logo-letter logo-ry">RY</text>
     </svg>
   </a>
 
   <nav class="site-nav" aria-label="Case study sections">
-    <a href="#overview"><span class="nav-tag">1</span>Overview</a>
-    <a href="#slides"><span class="nav-tag">2</span>Slides</a>
-    <a href="#architecture"><span class="nav-tag">3</span>Architecture</a>
-    <a href="#lessons"><span class="nav-tag">4</span>Lessons</a>
-    <a href="../../#projects"><span class="nav-tag">←</span>All projects</a>
+    <a href="#overview">Overview</a>
+    <a href="#slides">Slides</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#lessons">Lessons</a>
+    <a href="../../#projects">All projects</a>
   </nav>
 
   <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch to light mode" aria-pressed="false">
     <span class="switch-track">
-      <span class="switch-pill"></span>
       <span class="switch-label switch-label--dark">Dark</span>
       <span class="switch-label switch-label--light">Light</span>
     </span>
@@ -75,25 +71,19 @@
     </div>
   </div>
 
-  <div class="spec-plate" role="img" aria-label="Project summary plate">
-    <div class="rivet rivet--tl"></div>
-    <div class="rivet rivet--tr"></div>
-    <div class="rivet rivet--bl"></div>
-    <div class="rivet rivet--br"></div>
-    <div class="plate-row plate-row--head"><span>PROJECT PLATE</span><span>NO. MHKV&#8209;01</span></div>
-    <div class="plate-row"><span class="plate-key">COURSE</span><span class="plate-val">EDS 6348 INTRO TO CLOUD COMPUTING · UH</span></div>
-    <div class="plate-row"><span class="plate-key">TEAM</span><span class="plate-val">THARUN YATARLA · SIDDHARDHA ANAGANI</span></div>
-    <div class="plate-row"><span class="plate-key">TIMELINE</span><span class="plate-val">SEP 21 – NOV 20, 2026 · 6 MILESTONES</span></div>
-    <div class="plate-row"><span class="plate-key">PLATFORM</span><span class="plate-val">GKE · CLOUD SQL · SECRET MANAGER</span></div>
-    <div class="plate-row"><span class="plate-key">APP</span><span class="plate-val">PYTHON · FASTAPI · POSTGRESQL · CLAUDE</span></div>
-    <div class="plate-row"><span class="plate-key">STATUS</span><span class="plate-val plate-status"><span class="status-dot"></span>LIVE — LOW-COST MODE</span></div>
+  <div class="spec-plate spec-plate--plain" role="group" aria-label="Project summary">
+    <div class="plate-row"><span class="plate-key">Course</span><span class="plate-val">EDS 6348 Intro to Cloud Computing · UH</span></div>
+    <div class="plate-row"><span class="plate-key">Team</span><span class="plate-val">Tharun Yatarla · Siddhardha Anagani</span></div>
+    <div class="plate-row"><span class="plate-key">Timeline</span><span class="plate-val">Sep 21 – Nov 20, 2026 · 6 milestones</span></div>
+    <div class="plate-row"><span class="plate-key">Platform</span><span class="plate-val">GKE · Cloud SQL · Secret Manager</span></div>
+    <div class="plate-row"><span class="plate-key">App</span><span class="plate-val">Python · FastAPI · PostgreSQL · Claude</span></div>
+    <div class="plate-row"><span class="plate-key">Status</span><span class="plate-val plate-status"><span class="status-dot"></span>Live — low-cost mode</span></div>
   </div>
 </section>
 
 <!-- ============ OVERVIEW ============ -->
 <section id="overview" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 1</p>
     <h2>Overview</h2>
   </div>
 
@@ -135,12 +125,11 @@
 <!-- ============ SLIDES ============ -->
 <section id="slides" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 2</p>
     <h2>The Slides</h2>
   </div>
   <p class="prose" style="margin:0 0 18px">The 20-slide final presentation from Nov 20, 2026. Use the arrows, your keyboard (← →) or the thumbnails. Swipe on a phone.</p>
 
-  <div class="slide-viewer" id="slideViewer" tabindex="0" aria-roledescription="carousel" aria-label="Presentation slides">
+  <div class="slide-viewer" id="slideViewer" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Presentation slides">
     <div class="slide-stage">
       <img id="slideImg" src="slides/slide-01.jpg" alt="Slide 1: Title" width="1600" height="900">
       <button class="slide-nav slide-nav--prev" id="slidePrev" type="button" aria-label="Previous slide">←</button>
@@ -152,14 +141,13 @@
         <a href="https://tharun-yatarla02.github.io/Mahokshahvata/presentation/" target="_blank" rel="noopener">Open the full-screen deck ↗</a>
       </span>
     </div>
-    <div class="slide-thumbs" id="slideThumbs" aria-label="Slide thumbnails"></div>
+    <div class="slide-thumbs" id="slideThumbs" role="group" aria-label="Slide thumbnails"></div>
   </div>
 </section>
 
 <!-- ============ FEATURES ============ -->
 <section id="features" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 3</p>
     <h2>What It Does</h2>
   </div>
 
@@ -228,7 +216,6 @@
 <!-- ============ ARCHITECTURE ============ -->
 <section id="architecture" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 4</p>
     <h2>Architecture</h2>
   </div>
 
@@ -286,7 +273,6 @@
 <!-- ============ SECURITY & RELIABILITY ============ -->
 <section id="security" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 5</p>
     <h2>Security &amp; Reliability</h2>
   </div>
 
@@ -346,7 +332,6 @@
 <!-- ============ JOURNEY ============ -->
 <section id="journey" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 6</p>
     <h2>The Journey</h2>
   </div>
 
@@ -365,7 +350,6 @@
 <!-- ============ CHALLENGES ============ -->
 <section id="challenges" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 7</p>
     <h2>Problems We Solved</h2>
   </div>
 
@@ -388,7 +372,6 @@
 <!-- ============ COST ============ -->
 <section id="cost" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 8</p>
     <h2>Cost</h2>
   </div>
 
@@ -422,7 +405,6 @@
 <!-- ============ LESSONS ============ -->
 <section id="lessons" class="section">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 9</p>
     <h2>What I Learned</h2>
   </div>
 
@@ -460,7 +442,6 @@
 <!-- ============ LINKS ============ -->
 <section id="links" class="section section--contact">
   <div class="section-head">
-    <p class="sheet-ref">SEC. 10</p>
     <h2>Links</h2>
   </div>
   <div class="link-panel">

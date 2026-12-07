@@ -80,7 +80,6 @@ h1,h2,h3{
   border-radius: 4px;
 }
 
-.grid-backdrop{ display: none; }
 
 /* Uppercase text in the HTML is shown as quiet small capitals */
 .eyebrow, .project-tag, .card-kicker, .plate-key, .plate-val,
@@ -111,7 +110,6 @@ h1,h2,h3{
 .logo-mark{ display:flex; align-items:center; width: 38px; height: 38px; flex-shrink:0; opacity: .9; transition: opacity .2s; }
 .logo-mark:hover{ opacity: 1; }
 .logo-svg{ width: 100%; height: 100%; }
-.logo-plate, .logo-plate-inner{ display: none; }
 .logo-letter{ font-family: var(--font-display); font-weight: 600; fill: var(--text); text-anchor: middle; }
 .logo-t{ font-size: 46px; }
 .logo-ry{ font-size: 30px; font-weight: 500; }
@@ -124,7 +122,6 @@ h1,h2,h3{
 }
 .site-nav a{ color: var(--text); opacity: .8; transition: opacity .2s; }
 .site-nav a:hover{ opacity: 1; }
-.nav-tag{ display: none; }
 
 /* ---------- THEME SWITCH — plain text toggle ---------- */
 .theme-switch{
@@ -136,7 +133,6 @@ h1,h2,h3{
   color: inherit;
 }
 .switch-track{ display: flex; gap: 10px; align-items: center; }
-.switch-pill{ display: none; }
 .switch-label{
   font-size: 13px;
   color: var(--text-faint);
@@ -228,14 +224,12 @@ html[data-theme="light"] .switch-label--light{ color: var(--text); font-weight: 
   border-bottom: 1px solid var(--hairline);
 }
 .cs-hero .spec-plate{ grid-template-columns: repeat(3, 1fr); }
-.rivet{ display: none; }
 .plate-row{
   display:flex;
   flex-direction: column;
   gap: 4px;
   padding: 26px 16px;
 }
-.plate-row--head{ display: none; }
 .plate-key{ color: var(--text-faint); font-size: 14px; }
 .plate-val{ color: var(--text); font-size: 18px; font-weight: 600; line-height: 1.3; }
 .plate-status{ display:flex; align-items:center; justify-content: center; gap:8px; }
@@ -250,7 +244,6 @@ html[data-theme="light"] .switch-label--light{ color: var(--text); font-weight: 
   padding: 120px 22px 0;
 }
 .section-head{ margin-bottom: 48px; }
-.sheet-ref{ display: none; }
 .section-head h2{
   font-size: clamp(40px, 5.5vw, 56px);
   line-height: 1.07;
@@ -274,7 +267,6 @@ html[data-theme="light"] .switch-label--light{ color: var(--text); font-weight: 
 .spec-list{ display:flex; flex-direction:column; align-self: start; }
 .spec-item{ padding: 18px 0; border-top: 1px solid var(--hairline); }
 .spec-item:first-child{ border-top: none; padding-top: 4px; }
-.spec-num{ display: none; }
 .spec-item h3{ font-size: 14px; font-weight: 400; color: var(--text-faint); margin-bottom: 4px; letter-spacing: -0.01em; }
 .spec-item p{ color: var(--text); margin:0; font-size: 17px; font-weight: 500; }
 
