@@ -662,3 +662,7 @@ html[data-theme="light"] .todo{ color: #A45A00; }
   .case-block ul.two-col{ grid-template-columns: 1fr; }
   .role-meta{ flex-direction: column; gap: 2px; }
 }
+
+/* research: certificate lists */
+.cert-grid{ display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; row-gap: 32px; margin-top: 56px; }
+@media (max-width: 720px){ .cert-grid{ grid-template-columns: 1fr; } }
