@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahokshahvata: Case Study | Tharun</title>
+<meta name="description" content="How I built Mahokshahvata, an AI-assisted paper-trading website on Google Cloud: Kubernetes, Cloud SQL, Secret Manager, CI/CD with automatic rollback, monitoring and cost.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mahokshahvata: AI-assisted paper trading on Google Cloud">
+<meta property="og:description" content="A paper-trading website for 4,000 US stocks on Google Kubernetes Engine, with Cloud SQL, Secret Manager, CI/CD with automatic rollback and monitoring.">
+<meta property="og:image" content="https://tharun-yatarla02.github.io/portfolio/projects/mahokshahvata/slides/slide-01.jpg">
+<meta property="og:url" content="https://tharun-yatarla02.github.io/portfolio/projects/mahokshahvata/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+
+<div class="grid-backdrop" aria-hidden="true"></div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <a href="../../#top" class="logo-mark" aria-label="TRY — home">
+    <svg viewBox="0 0 100 100" class="logo-svg" aria-hidden="true">
+      <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" class="logo-plate"/>
+      <polygon points="50,4 91,27 91,73 50,96 9,73 9,27" class="logo-plate-inner"/>
+      <text x="50" y="46" class="logo-letter logo-t">T</text>
+      <text x="50" y="68" class="logo-letter logo-ry">RY</text>
+    </svg>
+  </a>
+
+  <nav class="site-nav" aria-label="Case study sections">
+    <a href="#overview"><span class="nav-tag">1</span>Overview</a>
+    <a href="#slides"><span class="nav-tag">2</span>Slides</a>
+    <a href="#architecture"><span class="nav-tag">3</span>Architecture</a>
+    <a href="#lessons"><span class="nav-tag">4</span>Lessons</a>
+    <a href="../../#projects"><span class="nav-tag">←</span>All projects</a>
+  </nav>
+
+  <button class="theme-switch" id="themeSwitch" type="button" aria-label="Switch to light mode" aria-pressed="false">
+    <span class="switch-track">
+      <span class="switch-pill"></span>
+      <span class="switch-label switch-label--dark">NIGHT</span>
+      <span class="switch-label switch-label--light">DAY</span>
+    </span>
+  </button>
+
+  <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</header>
+
+<!-- ============ HERO ============ -->
+<section id="top" class="hero cs-hero">
+  <div class="hero-inner">
+    <a href="../../#projects" class="back-link">← Back to projects</a>
+    <p class="eyebrow">// CASE STUDY · CLOUD · KUBERNETES · AI</p>
+    <h1 class="hero-title">
+      Mahokshahvata:<br>
+      paper trading on<br>
+      <span class="accent-text">Google Cloud</span>.
+    </h1>
+    <p class="hero-sub">
+      A website where anyone can sign up, get $100,000 in simulated cash and invest it in the 4,000
+      largest US stocks, with AI-labelled market news and an autopilot that follows risk rules. It runs
+      on Kubernetes, deploys itself on every push, and heals itself when something fails.
+    </p>
+    <div class="hero-actions">
+      <a href="https://34-8-137-93.sslip.io" class="btn btn--primary" target="_blank" rel="noopener">Try the live site ↗</a>
+      <a href="#slides" class="btn btn--ghost">View the slides</a>
+      <a href="https://github.com/tharun-yatarla02/Mahokshahvata" class="btn btn--ghost" target="_blank" rel="noopener">Source code ↗</a>
+    </div>
+  </div>
+
+  <div class="spec-plate" role="img" aria-label="Project summary plate">
+    <div class="rivet rivet--tl"></div>
+    <div class="rivet rivet--tr"></div>
+    <div class="rivet rivet--bl"></div>
+    <div class="rivet rivet--br"></div>
+    <div class="plate-row plate-row--head"><span>PROJECT PLATE</span><span>NO. MHKV&#8209;01</span></div>
+    <div class="plate-row"><span class="plate-key">COURSE</span><span class="plate-val">EDS 6348 INTRO TO CLOUD COMPUTING · UH</span></div>
+    <div class="plate-row"><span class="plate-key">TEAM</span><span class="plate-val">THARUN YATARLA · SIDDHARDHA ANAGANI</span></div>
+    <div class="plate-row"><span class="plate-key">TIMELINE</span><span class="plate-val">SEP 21 – NOV 20, 2026 · 6 MILESTONES</span></div>
+    <div class="plate-row"><span class="plate-key">PLATFORM</span><span class="plate-val">GKE · CLOUD SQL · SECRET MANAGER</span></div>
+    <div class="plate-row"><span class="plate-key">APP</span><span class="plate-val">PYTHON · FASTAPI · POSTGRESQL · CLAUDE</span></div>
+    <div class="plate-row"><span class="plate-key">STATUS</span><span class="plate-val plate-status"><span class="status-dot"></span>LIVE — LOW-COST MODE</span></div>
+  </div>
+</section>
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 1</p>
+    <h2>Overview</h2>
+  </div>
+
+  <p class="lead-in">The goal was to take an app that only ran on one laptop and turn it into a real cloud service: always online, safe with passwords and data, able to scale, and updated automatically and safely.</p>
+
+  <div class="stat-grid">
+    <div class="stat-box"><b>4,000</b><span>largest US stocks tracked, prices every 5 minutes</span></div>
+    <div class="stat-box"><b>$100K</b><span>simulated cash per account; no real money, ever</span></div>
+    <div class="stat-box"><b>2:53</b><span>minutes from a code push to live, with automatic rollback</span></div>
+    <div class="stat-box"><b>668/668</b><span>requests succeeded while a server was taken offline</span></div>
+    <div class="stat-box"><b>19 s</b><span>for a crashed copy of the app to be replaced and ready</span></div>
+    <div class="stat-box"><b>168</b><span>automated tests run on every push</span></div>
+    <div class="stat-box"><b>31</b><span>cloud resources defined in Terraform</span></div>
+    <div class="stat-box"><b>−30%</b><span>monthly cost after launch ($85 → $55–60), still online</span></div>
+  </div>
+
+  <div class="info-grid info-grid--2" style="margin-top:28px">
+    <div class="info-card">
+      <div class="card-kicker">The problem</div>
+      <h3>One laptop, no safety net</h3>
+      <ul>
+        <li>The app's data lived in a local file and its API keys in a <code>.env</code> file.</li>
+        <li>Nobody else could use it. If the laptop broke, everything was gone.</li>
+        <li>No automated tests, no deploy process and no way to know when it broke.</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">The result</div>
+      <h3>A public, self-healing cloud service</h3>
+      <ul>
+        <li>Anyone can sign up at a public HTTPS address.</li>
+        <li>Data in a managed database on a private network, secrets in a vault, files in private storage.</li>
+        <li>Every push is tested and deployed automatically, and failures alert us by email.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDES ============ -->
+<section id="slides" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 2</p>
+    <h2>The Slides</h2>
+  </div>
+  <p class="prose" style="margin:0 0 18px">The 20-slide final presentation from Nov 20, 2026. Use the arrows, your keyboard (← →) or the thumbnails. Swipe on a phone.</p>
+
+  <div class="slide-viewer" id="slideViewer" tabindex="0" aria-roledescription="carousel" aria-label="Presentation slides">
+    <div class="slide-stage">
+      <img id="slideImg" src="slides/slide-01.jpg" alt="Slide 1: Title" width="1600" height="900">
+      <button class="slide-nav slide-nav--prev" id="slidePrev" type="button" aria-label="Previous slide">←</button>
+      <button class="slide-nav slide-nav--next" id="slideNext" type="button" aria-label="Next slide">→</button>
+    </div>
+    <div class="slide-bar">
+      <span><span id="slideCount">01 / 20</span> · <span class="slide-title" id="slideTitle">Title</span></span>
+      <span>
+        <a href="https://tharun-yatarla02.github.io/Mahokshahvata/presentation/" target="_blank" rel="noopener">Open the full-screen deck ↗</a>
+      </span>
+    </div>
+    <div class="slide-thumbs" id="slideThumbs" aria-label="Slide thumbnails"></div>
+  </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 3</p>
+    <h2>What It Does</h2>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <div class="card-kicker">Market</div>
+      <h3>4,000 stocks, ranked by momentum</h3>
+      <p>Search the largest US stocks, see 90-day charts, and read a plain-English explanation of each stock's momentum score.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Portfolio</div>
+      <h3>Trade like a real broker</h3>
+      <p>Market orders by shares (fractions to 6 decimals) or by dollars ("$100 of AAPL"), a live preview before each order, and profit and loss over time.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Sentiment</div>
+      <h3>AI-labelled market news</h3>
+      <p>Headlines from Yahoo Finance's feeds, each labelled positive, negative or neutral by Claude Haiku 4.5 and tagged with the stocks it mentions.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Options</div>
+      <h3>Calls and puts</h3>
+      <p>Option trades with a cost preview. Premiums are bounded by intrinsic value, the stock price and the strike, so nobody can mint money by selling options.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Autopilot</div>
+      <h3>Rules-based investing</h3>
+      <p>Picks from the 500 largest stocks by momentum and strength against the S&amp;P 500, skips stocks with negative news, and stays inside the user's risk limits.</p>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Accounts</div>
+      <h3>Sign-in and profile</h3>
+      <p>Email and password or Google sign-in, profile photos, and rate limiting: 5 failures per email or 20 per IP in 15 minutes get a 429.</p>
+    </div>
+  </div>
+
+  <div class="info-grid info-grid--2" style="margin-top:16px">
+    <div class="info-card">
+      <div class="card-kicker">Autopilot guardrails (defaults; each user can change them)</div>
+      <table class="data-table">
+        <tbody>
+          <tr><td>Stocks held at once</td><td>8 (range 1–20)</td></tr>
+          <tr><td>Most in one stock</td><td>15% of the portfolio</td></tr>
+          <tr><td>Cash it never spends</td><td>5%</td></tr>
+          <tr><td>Stop-loss</td><td>Sell a position down 12% from cost</td></tr>
+          <tr><td>Daily-loss kill switch</td><td>Pause after a 5% drop since the last close</td></tr>
+          <tr><td>Trading window</td><td>Stops 30 minutes before the market closes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Where the data comes from</div>
+      <table class="data-table">
+        <tbody>
+          <tr><td>Stock list + quotes</td><td>Nasdaq screener, every 5 min (~15 min delayed, free)</td></tr>
+          <tr><td>Price history</td><td>Yahoo Finance, every 6 h (momentum looks at weeks, not minutes)</td></tr>
+          <tr><td>New IPOs</td><td>Yahoo Finance fallback until Nasdaq lists them</td></tr>
+          <tr><td>News tone</td><td>Claude Haiku 4.5, with keyword matching as the fallback</td></tr>
+          <tr><td>Congress trades</td><td>Quiver Quantitative disclosures, stored in Cloud SQL</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ARCHITECTURE ============ -->
+<section id="architecture" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 4</p>
+    <h2>Architecture</h2>
+  </div>
+
+  <p class="prose" style="margin:0 0 20px">A request travels from the browser through Google's HTTPS load balancer to one of the app's pods on Kubernetes. The pods keep <b>no state</b>: everything that must survive lives in managed services, so any pod can be deleted, replaced or multiplied without losing data.</p>
+
+  <div class="arch-flow" role="img" aria-label="Browser to HTTPS load balancer to GKE pods">
+    <div class="arch-node"><b>Browser</b>Any device, at a public HTTPS address</div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node arch-node--accent"><b>HTTPS load balancer</b>Static IP, Google-managed certificate, HTTP redirected to HTTPS, health checks on <code>/ready</code></div>
+    <div class="arch-arrow">→</div>
+    <div class="arch-node arch-node--accent"><b>GKE cluster · us-central1-a</b>Same container image in every pod; the HPA adds pods on CPU and GKE adds nodes when full
+      <div class="pod-row"><span class="pod-chip">POD 1</span><span class="pod-chip pod-chip--idle">POD 2 · LOAD</span><span class="pod-chip pod-chip--idle">POD 3–4 · FULL MODE</span></div>
+    </div>
+  </div>
+  <div class="arch-services">
+    <div class="arch-node"><b>Cloud SQL</b>PostgreSQL 16, private IP only, TLS required, 7 daily backups</div>
+    <div class="arch-node"><b>Cloud Storage</b>Private bucket: profile photos, market cache, sentiment history</div>
+    <div class="arch-node"><b>Secret Manager</b>DB password and API key, read into memory at startup</div>
+    <div class="arch-node"><b>Artifact Registry</b>One image per commit, tagged with its SHA</div>
+    <div class="arch-node"><b>Cloud Logging</b>One JSON line per request, no secrets</div>
+    <div class="arch-node"><b>Cloud Monitoring</b>5xx metric, dashboard, email alert</div>
+    <div class="arch-node"><b>GitHub Actions</b>Test → build → deploy → check → rollback</div>
+    <div class="arch-node"><b>Terraform</b>All 31 resources as code; plan reports "No changes"</div>
+  </div>
+
+  <h3 style="margin:36px 0 14px;font-size:1.3rem;text-transform:uppercase">What each click changes in the cloud</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>When a user…</th><th>What changes</th><th>Where</th></tr></thead>
+      <tbody>
+        <tr><td>Signs up</td><td>User, session, sign-in event, and a portfolio with $100,000</td><td>Cloud SQL (4 rows)</td></tr>
+        <tr><td>Buys a stock</td><td>Transaction + holding + cash balance, all three or none, with the portfolio row locked</td><td>Cloud SQL (1 transaction)</td></tr>
+        <tr><td>Uploads a photo</td><td><code>avatars/&lt;user id&gt;/&lt;random&gt;.jpg</code>; the previous photo is deleted</td><td>Cloud Storage</td></tr>
+        <tr><td>Opens any page</td><td>One JSON log line: path, status, duration</td><td>Cloud Logging</td></tr>
+        <tr><td>Brings heavy traffic</td><td>CPU over the target → more pods; full nodes → another node</td><td>GKE autoscalers</td></tr>
+        <tr><td>Hits a server error</td><td>The 5xx metric rises → email alert within a minute</td><td>Cloud Monitoring</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 style="margin:36px 0 14px;font-size:1.3rem;text-transform:uppercase">The database: nine tables</h3>
+  <div class="table-wrap">
+    <table class="data-table data-table--pairs">
+      <tbody>
+        <tr><td>users</td><td>Email, name, scrypt password hash, photo path</td><td>sessions</td><td>Only the SHA-256 of each sign-in token; 30-day expiry</td></tr>
+        <tr><td>auth_events</td><td>Sign-ups, sign-ins, failures, throttles, sign-outs</td><td>portfolios</td><td>Cash (a CHECK keeps it ≥ $0), autopilot settings</td></tr>
+        <tr><td>holdings</td><td>Stocks and options held, average price</td><td>transactions</td><td>Every order, by the user or the autopilot</td></tr>
+        <tr><td>snapshots</td><td>One portfolio value per trading day</td><td>autopilot_runs</td><td>Each run's trigger, status, trades and notes</td></tr>
+        <tr><td>politician_trades</td><td>Congressional trade disclosures</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ SECURITY & RELIABILITY ============ -->
+<section id="security" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 5</p>
+    <h2>Security &amp; Reliability</h2>
+  </div>
+
+  <div class="info-grid info-grid--2">
+    <div class="info-card">
+      <div class="card-kicker">In transit</div>
+      <ul>
+        <li>HTTPS only; plain HTTP gets a 301 redirect</li>
+        <li>Database connections require TLS</li>
+        <li>Google-managed certificate, renewed automatically</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Sign-in</div>
+      <ul>
+        <li>Passwords hashed with scrypt and a random salt; tokens stored only as hashes</li>
+        <li>One generic error message, so attackers can't tell which emails exist</li>
+        <li>Rate limits per email and per IP</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Secrets &amp; identity</div>
+      <ul>
+        <li>Secrets in Secret Manager; DB passwords generated and stored without anyone seeing them</li>
+        <li>GitHub deploys through Workload Identity Federation: <b>no key files anywhere</b></li>
+        <li>Least-privilege service accounts; the container runs as non-root</li>
+      </ul>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Data</div>
+      <ul>
+        <li>Cloud SQL has no public IP at all</li>
+        <li>A photo is served only to its owner, and its type is checked from the file's bytes (max 2 MB)</li>
+        <li>Trade prices come from the server, never from the browser</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="stat-grid" style="margin-top:16px">
+    <div class="stat-box"><b>19 s</b><span>a deleted pod replaced and Ready</span></div>
+    <div class="stat-box"><b>2→4→2</b><span>pods under load, then back down</span></div>
+    <div class="stat-box"><b>668/668</b><span>requests OK during a node drain</span></div>
+    <div class="stat-box"><b>125%→3%</b><span>CPU on Nov 19's 4,000-stock load, handled by autoscaling with no errors</span></div>
+  </div>
+
+  <h3 style="margin:36px 0 14px;font-size:1.3rem;text-transform:uppercase">The deploy pipeline</h3>
+  <div class="pipeline">
+    <div class="pipe-step"><b>1 · Test</b><p>168 tests against a real PostgreSQL. Broken code stops here.</p></div>
+    <div class="pipe-step"><b>2 · Build</b><p>Docker image tagged with the commit SHA, pushed to Artifact Registry.</p></div>
+    <div class="pipe-step"><b>3 · Deploy</b><p>Rolling update: old pods serve until new ones pass readiness.</p></div>
+    <div class="pipe-step"><b>4 · Check</b><p>The public URL must report the new version and a ready database.</p></div>
+    <div class="pipe-step pipe-step--fail"><b>5 · Rollback</b><p>If 3 or 4 fails, roll back and confirm the old version is serving.</p></div>
+  </div>
+  <p class="prose" style="margin-top:14px">Tested on Nov 8: broken code was stopped by the tests and never deployed; a deliberately broken deploy (wrong port) was rolled back automatically; a controlled server error triggered the email alert, which closed itself once errors stopped.</p>
+</section>
+
+<!-- ============ JOURNEY ============ -->
+<section id="journey" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 6</p>
+    <h2>The Journey</h2>
+  </div>
+
+  <ol class="timeline">
+    <li><span class="tl-date">Sep 21 · Start</span><h3>A local app</h3><p>FastAPI backend, momentum engine and paper trading, with SQLite and a <code>.env</code> file on one laptop.</p></li>
+    <li><span class="tl-date">Milestone 2</span><h3>First virtual machine</h3><p>An e2-micro VM on Compute Engine, reachable by IP address.</p></li>
+    <li><span class="tl-date">Milestone 3</span><h3>Containers</h3><p>One Docker image for laptops and the VM, served behind Caddy and stored in Artifact Registry.</p></li>
+    <li><span class="tl-date">Milestone 4 · Oct 18</span><h3>All state off the server</h3><p>Moved to Cloud SQL, Cloud Storage and Secret Manager. Migrated Firestore to PostgreSQL: 39 of 39 rows in one transaction, with a maintenance page during the move.</p></li>
+    <li><span class="tl-date">Milestone 5 · Oct 24</span><h3>Kubernetes</h3><p>GKE behind an HTTPS load balancer, with autoscaling, a disruption budget and zero-downtime tests.</p></li>
+    <li><span class="tl-date">Milestone 6 · Nov 8</span><h3>Automation and observability</h3><p>CI/CD with automatic rollback, Terraform for every resource, structured logs, an error metric, a dashboard and an email alert.</p></li>
+    <li><span class="tl-date">Nov 19</span><h3>Scaling up the data</h3><p>Raised the stock list from 3,000 to 4,000 and added Anthropic (ANT) on its IPO day, before Nasdaq's list had it.</p></li>
+    <li><span class="tl-date">Nov 20</span><h3>Final presentation, then low-cost mode</h3><p>Right-sized to one pod on one node: about $55–60 a month instead of $85, same link, still online.</p></li>
+  </ol>
+</section>
+
+<!-- ============ CHALLENGES ============ -->
+<section id="challenges" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 7</p>
+    <h2>Problems We Solved</h2>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Problem</th><th>Cause</th><th>Fix</th></tr></thead>
+      <tbody>
+        <tr><td>Selling options could create unlimited cash</td><td>Any typed premium was accepted</td><td>Premiums bounded by intrinsic value, stock price and strike</td></tr>
+        <tr><td>The browser could set its own prices</td><td>An endpoint trusted client-sent prices</td><td>The server uses only prices it tracks itself</td></tr>
+        <tr><td>Pods crash-looped after a restart</td><td>They started before the database was up</td><td>Restart order (database → nodes → pods) and a readiness check that includes the database</td></tr>
+        <tr><td>Idle database connections dropped</td><td>Cloud SQL silently closed idle connections</td><td>TCP keepalives on the connection</td></tr>
+        <tr><td>A new IPO was missing</td><td>Nasdaq's screener lists IPOs days late</td><td>A fallback list filled from Yahoo Finance until Nasdaq catches up</td></tr>
+        <tr><td>Trade preview returned a 500 error</td><td>A $0.00 price caused a division by zero</td><td>$0 now means "no price found" (a clear 404), with three new tests</td></tr>
+        <tr><td>One pod couldn't fit on one node</td><td>The CPU request (250m) was far above real use (~10m)</td><td>Request lowered to 100m, autoscaling target retuned; the spare node was removed</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ COST ============ -->
+<section id="cost" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 8</p>
+    <h2>Cost</h2>
+  </div>
+
+  <div class="info-grid info-grid--2">
+    <div class="info-card">
+      <div class="card-kicker">Low-cost mode, per month (since Nov 20)</div>
+      <div class="cost-bars">
+        <div class="cost-row"><span>1 GKE node (e2-medium)</span><span class="gauge"><span class="gauge-fill" style="width:100%"></span></span><b>~$25</b></div>
+        <div class="cost-row"><span>HTTPS load balancer</span><span class="gauge"><span class="gauge-fill" style="width:72%"></span></span><b>~$18</b></div>
+        <div class="cost-row"><span>Cloud SQL (db-f1-micro)</span><span class="gauge"><span class="gauge-fill" style="width:40%"></span></span><b>~$10</b></div>
+        <div class="cost-row"><span>Old VM disk + IP</span><span class="gauge"><span class="gauge-fill" style="width:32%"></span></span><b>~$8</b></div>
+        <div class="cost-row"><span>Registry and storage</span><span class="gauge"><span class="gauge-fill" style="width:4%"></span></span><b>&lt;$1</b></div>
+        <div class="cost-row"><span>GKE cluster fee</span><span class="gauge"><span class="gauge-fill" style="width:0%"></span></span><b>$0</b></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="card-kicker">Three modes, one command each</div>
+      <table class="data-table">
+        <thead><tr><th>Mode</th><th>Pods</th><th>Nodes</th><th>$/month</th></tr></thead>
+        <tbody>
+          <tr><td>Full (as presented)</td><td>2–4</td><td>2–3</td><td>~$85</td></tr>
+          <tr><td>Low-cost (now)</td><td>1–2</td><td>1–2</td><td>~$55–60</td></tr>
+          <tr><td>Off (data kept)</td><td>0</td><td>0</td><td>~$15–20</td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:12px">The cluster fee is covered by Google's free tier for one zonal cluster. The trade-off of one pod is about a minute of downtime if it is ever replaced.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LESSONS ============ -->
+<section id="lessons" class="section">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 9</p>
+    <h2>What I Learned</h2>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-card">
+      <h3>Move state out first</h3>
+      <p>Once the database, files and secrets lived in managed services, the servers became disposable, and Kubernetes, autoscaling and self-healing became easy.</p>
+    </div>
+    <div class="info-card">
+      <h3>Automate the boring, risky parts</h3>
+      <p>A pipeline that tests, deploys, checks and rolls back made shipping a non-event. A bad deploy now costs minutes, not an evening.</p>
+    </div>
+    <div class="info-card">
+      <h3>Measure before you size</h3>
+      <p>Real CPU use was a fraction of what we had reserved. Matching requests to measurements cut the bill by about 30% without taking the site down.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:36px 0 14px;font-size:1.3rem;text-transform:uppercase">What I'd change before real users</h3>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Today</th><th>For production</th></tr></thead>
+      <tbody>
+        <tr><td>One zone, one database</td><td>Regional cluster and high-availability Cloud SQL</td></tr>
+        <tr><td>Sign-in limits kept in each pod's memory</td><td>A shared store (Redis) or Cloud Armor</td></tr>
+        <tr><td>Prices about 15 minutes delayed</td><td>A licensed real-time feed, streamed instead of polled</td></tr>
+        <tr><td>Alert on any single error</td><td>Alert on an error rate (e.g. 1% for 5 minutes) with on-call</td></tr>
+        <tr><td>Rules-based autopilot</td><td>A trained ranking model with a walk-forward backtest</td></tr>
+        <tr><td>An sslip.io address</td><td>A custom domain</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ LINKS ============ -->
+<section id="links" class="section section--contact">
+  <div class="section-head">
+    <p class="sheet-ref">SEC. 10</p>
+    <h2>Links</h2>
+  </div>
+  <div class="link-panel">
+    <a class="link-tile" href="https://34-8-137-93.sslip.io" target="_blank" rel="noopener">
+      <span class="contact-key">LIVE SITE</span><b>Try Mahokshahvata ↗</b><span class="url">34-8-137-93.sslip.io</span>
+    </a>
+    <a class="link-tile" href="https://tharun-yatarla02.github.io/Mahokshahvata/presentation/" target="_blank" rel="noopener">
+      <span class="contact-key">SLIDES</span><b>Full-screen deck ↗</b><span class="url">20 slides · ← → to move</span>
+    </a>
+    <a class="link-tile" href="https://github.com/tharun-yatarla02/Mahokshahvata" target="_blank" rel="noopener">
+      <span class="contact-key">CODE</span><b>GitHub repository ↗</b><span class="url">github.com/tharun-yatarla02/Mahokshahvata</span>
+    </a>
+  </div>
+  <p class="prose" style="margin-top:20px;font-size:0.88rem">Sign up with any email. Every portfolio is simulated and prices are about 15 minutes behind the market. Built with Siddhardha Anagani for EDS 6348 Intro to Cloud Computing at the University of Houston.</p>
+</section>
+
+<footer class="site-footer">
+  <span>&copy; 2026 Tharun. Built from scratch — no template.</span>
+  <a href="../../#projects" class="footer-mark">← ALL PROJECTS</a>
+</footer>
+
+<script src="../../script.js"></script>
+<script>
+(function () {
+  "use strict";
+  var titles = ["Title", "Agenda", "The problem", "Six features", "Market data", "The autopilot",
+    "Architecture", "Every click changes the cloud", "The database", "Security", "Reliability",
+    "The pipeline", "Monitoring", "The journey", "Problems we hit", "Cost", "By the numbers",
+    "Next steps", "Live demo", "Thank you"];
+  var n = titles.length, cur = 0;
+  var img = document.getElementById("slideImg");
+  var count = document.getElementById("slideCount");
+  var title = document.getElementById("slideTitle");
+  var thumbs = document.getElementById("slideThumbs");
+  var viewer = document.getElementById("slideViewer");
+  function pad(i) { return (i < 10 ? "0" : "") + i; }
+
+  titles.forEach(function (t, i) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.setAttribute("aria-label", "Slide " + (i + 1) + ": " + t);
+    var im = document.createElement("img");
+    im.src = "slides/thumb-" + pad(i + 1) + ".jpg";
+    im.alt = ""; im.width = 320; im.height = 180; im.loading = "lazy";
+    b.appendChild(im);
+    b.addEventListener("click", function () { show(i); });
+    thumbs.appendChild(b);
+  });
+
+  function show(i) {
+    cur = (i + n) % n;
+    img.src = "slides/slide-" + pad(cur + 1) + ".jpg";
+    img.alt = "Slide " + (cur + 1) + ": " + titles[cur];
+    count.textContent = pad(cur + 1) + " / " + n;
+    title.textContent = titles[cur];
+    [].forEach.call(thumbs.children, function (b, j) {
+      b.setAttribute("aria-current", j === cur ? "true" : "false");
+    });
+    var active = thumbs.children[cur];
+    if (active) {
+      var left = active.offsetLeft - (thumbs.clientWidth - active.clientWidth) / 2;
+      thumbs.scrollTo({ left: left, behavior: "smooth" });
+    }
+    // preload the next slide
+    var pre = new Image(); pre.src = "slides/slide-" + pad(((cur + 1) % n) + 1) + ".jpg";
+  }
+
+  document.getElementById("slidePrev").addEventListener("click", function () { show(cur - 1); });
+  document.getElementById("slideNext").addEventListener("click", function () { show(cur + 1); });
+
+  // arrow keys work while the viewer is on screen, unless typing in a field
+  var visible = false;
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.4 }).observe(viewer);
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!visible || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA") return;
+    if (e.key === "ArrowRight") { e.preventDefault(); show(cur + 1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); show(cur - 1); }
+  });
+
+  var x0 = null;
+  viewer.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  viewer.addEventListener("touchend", function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    x0 = null;
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>
