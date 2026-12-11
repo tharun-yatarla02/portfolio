@@ -65,7 +65,7 @@
       on Kubernetes, deploys itself on every push, and heals itself when something fails.
     </p>
     <div class="hero-actions">
-      <a href="https://34-8-137-93.sslip.io" class="btn btn--primary" target="_blank" rel="noopener">Try the live site ↗</a>
+      <a href="https://34-122-164-209.sslip.io" class="btn btn--primary" target="_blank" rel="noopener">Try the live site ↗</a>
       <a href="#slides" class="btn btn--ghost">View the slides</a>
       <a href="https://github.com/tharun-yatarla02/Mahokshahvata" class="btn btn--ghost" target="_blank" rel="noopener">Source code ↗</a>
     </div>
@@ -77,7 +77,7 @@
     <div class="plate-row"><span class="plate-key">Timeline</span><span class="plate-val">Sep 21 – Nov 20, 2026 · 6 milestones</span></div>
     <div class="plate-row"><span class="plate-key">Platform</span><span class="plate-val">GKE · Cloud SQL · Secret Manager</span></div>
     <div class="plate-row"><span class="plate-key">App</span><span class="plate-val">Python · FastAPI · PostgreSQL · Claude</span></div>
-    <div class="plate-row"><span class="plate-key">Status</span><span class="plate-val plate-status"><span class="status-dot"></span>Live — low-cost mode</span></div>
+    <div class="plate-row"><span class="plate-key">Status</span><span class="plate-val plate-status"><span class="status-dot"></span>Live — free tier</span></div>
   </div>
 </section>
 
@@ -97,7 +97,7 @@
     <div class="stat-box"><b>19 s</b><span>for a crashed copy of the app to be replaced and ready</span></div>
     <div class="stat-box"><b>168</b><span>automated tests run on every push</span></div>
     <div class="stat-box"><b>31</b><span>cloud resources defined in Terraform</span></div>
-    <div class="stat-box"><b>−30%</b><span>monthly cost after launch ($85 → $55–60), still online</span></div>
+    <div class="stat-box"><b>$85→~$4</b><span>monthly cost after the course: moved to Google's free tier, still online</span></div>
   </div>
 
   <div class="info-grid info-grid--2" style="margin-top:28px">
@@ -343,7 +343,8 @@
     <li><span class="tl-date">Milestone 5 · Oct 24</span><h3>Kubernetes</h3><p>GKE behind an HTTPS load balancer, with autoscaling, a disruption budget and zero-downtime tests.</p></li>
     <li><span class="tl-date">Milestone 6 · Nov 8</span><h3>Automation and observability</h3><p>CI/CD with automatic rollback, Terraform for every resource, structured logs, an error metric, a dashboard and an email alert.</p></li>
     <li><span class="tl-date">Nov 19</span><h3>Scaling up the data</h3><p>Raised the stock list from 3,000 to 4,000 and added Anthropic (ANT) on its IPO day, before Nasdaq's list had it.</p></li>
-    <li><span class="tl-date">Nov 20</span><h3>Final presentation, then low-cost mode</h3><p>Right-sized to one pod on one node: about $55–60 a month instead of $85, same link, still online.</p></li>
+    <li><span class="tl-date">Nov 20</span><h3>Final presentation, then low-cost mode</h3><p>Right-sized to one pod on one node: about $55–60 a month instead of $85, still online.</p></li>
+    <li><span class="tl-date">Dec 11</span><h3>Moved to the free tier</h3><p>With a handful of users, Kubernetes was more than the site needed. It now runs on Google's free e2-micro VM: the app, PostgreSQL and Caddy (free HTTPS) in Docker. The database moved with every row matching, deploys still happen on every push, and Kubernetes is parked, ready to switch back on.</p></li>
   </ol>
 </section>
 
@@ -377,27 +378,26 @@
 
   <div class="info-grid info-grid--2">
     <div class="info-card">
-      <div class="card-kicker">Low-cost mode, per month (since Nov 20)</div>
+      <div class="card-kicker">Monthly cost, step by step</div>
       <div class="cost-bars">
-        <div class="cost-row"><span>1 GKE node (e2-medium)</span><span class="gauge"><span class="gauge-fill" style="width:100%"></span></span><b>~$25</b></div>
-        <div class="cost-row"><span>HTTPS load balancer</span><span class="gauge"><span class="gauge-fill" style="width:72%"></span></span><b>~$18</b></div>
-        <div class="cost-row"><span>Cloud SQL (db-f1-micro)</span><span class="gauge"><span class="gauge-fill" style="width:40%"></span></span><b>~$10</b></div>
-        <div class="cost-row"><span>Old VM disk + IP</span><span class="gauge"><span class="gauge-fill" style="width:32%"></span></span><b>~$8</b></div>
-        <div class="cost-row"><span>Registry and storage</span><span class="gauge"><span class="gauge-fill" style="width:4%"></span></span><b>&lt;$1</b></div>
-        <div class="cost-row"><span>GKE cluster fee</span><span class="gauge"><span class="gauge-fill" style="width:0%"></span></span><b>$0</b></div>
+        <div class="cost-row"><span>Full Kubernetes (as presented)</span><span class="gauge"><span class="gauge-fill" style="width:100%"></span></span><b>~$85</b></div>
+        <div class="cost-row"><span>Low-cost Kubernetes (Nov 20)</span><span class="gauge"><span class="gauge-fill" style="width:68%"></span></span><b>~$55–60</b></div>
+        <div class="cost-row"><span>Free tier (since Dec 11)</span><span class="gauge"><span class="gauge-fill" style="width:5%"></span></span><b>~$4</b></div>
       </div>
+      <p style="margin-top:14px">The free tier covers one e2-micro VM and its disk; the remaining few dollars are the VM's public IP address.</p>
     </div>
     <div class="info-card">
-      <div class="card-kicker">Three modes, one command each</div>
+      <div class="card-kicker">What runs where now</div>
       <table class="data-table">
-        <thead><tr><th>Mode</th><th>Pods</th><th>Nodes</th><th>$/month</th></tr></thead>
+        <thead><tr><th>Job</th><th>Kubernetes setup</th><th>Free tier</th></tr></thead>
         <tbody>
-          <tr><td>Full (as presented)</td><td>2–4</td><td>2–3</td><td>~$85</td></tr>
-          <tr><td>Low-cost (now)</td><td>1–2</td><td>1–2</td><td>~$55–60</td></tr>
-          <tr><td>Off (data kept)</td><td>0</td><td>0</td><td>~$15–20</td></tr>
+          <tr><td>App</td><td>GKE pods, autoscaled</td><td>Docker on one e2-micro VM</td></tr>
+          <tr><td>Database</td><td>Cloud SQL</td><td>PostgreSQL in Docker, daily backups</td></tr>
+          <tr><td>HTTPS</td><td>Google load balancer</td><td>Caddy + Let's Encrypt</td></tr>
+          <tr><td>Deploys</td><td><code>kubectl set image</code></td><td>Pipeline moves a <code>live</code> tag; the VM pulls it</td></tr>
+          <tr><td>Files, secrets</td><td colspan="2">Cloud Storage and Secret Manager (free tiers), unchanged</td></tr>
         </tbody>
       </table>
-      <p style="margin-top:12px">The cluster fee is covered by Google's free tier for one zonal cluster. The trade-off of one pod is about a minute of downtime if it is ever replaced.</p>
     </div>
   </div>
 </section>
@@ -419,7 +419,7 @@
     </div>
     <div class="info-card">
       <h3>Measure before you size</h3>
-      <p>Real CPU use was a fraction of what we had reserved. Matching requests to measurements cut the bill by about 30% without taking the site down.</p>
+      <p>Real CPU use was a fraction of what we had reserved. Sizing to the actual load took the bill from about $85 to about $4 a month without taking the site down.</p>
     </div>
   </div>
 
@@ -445,8 +445,8 @@
     <h2>Links</h2>
   </div>
   <div class="link-panel">
-    <a class="link-tile" href="https://34-8-137-93.sslip.io" target="_blank" rel="noopener">
-      <span class="contact-key">Live site</span><b>Try Mahokshahvata ↗</b><span class="url">34-8-137-93.sslip.io</span>
+    <a class="link-tile" href="https://34-122-164-209.sslip.io" target="_blank" rel="noopener">
+      <span class="contact-key">Live site</span><b>Try Mahokshahvata ↗</b><span class="url">34-122-164-209.sslip.io</span>
     </a>
     <a class="link-tile" href="https://tharun-yatarla02.github.io/Mahokshahvata/presentation/" target="_blank" rel="noopener">
       <span class="contact-key">Slides</span><b>Full-screen deck ↗</b><span class="url">20 slides · ← → to move</span>
